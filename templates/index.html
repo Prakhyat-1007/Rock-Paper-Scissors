@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Rock Paper Scissors</title>
+
+    <style>
+        body {
+            background: #151525;
+            color: white;
+            font-family: Arial;
+            text-align: center;
+            padding: 50px 15px;
+        }
+
+        .game {
+            background: #252540;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 500px;
+            margin: auto;
+        }
+
+        button {
+            padding: 15px 20px;
+            margin: 8px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        button:hover {
+            background: #a78bfa;
+        }
+
+        .result {
+            margin: 25px;
+            font-size: 22px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="game">
+
+    <h1>✊ Rock Paper Scissors ✋</h1>
+    <p>Challenge the computer!</p>
+
+    <h2>Your Score: {{ player_score }}</h2>
+    <h2>Computer Score: {{ computer_score }}</h2>
+
+    <form method="POST">
+
+        <button name="choice" value="Rock">✊ Rock</button>
+
+        <button name="choice" value="Paper">✋ Paper</button>
+
+        <button name="choice" value="Scissors">✌️ Scissors</button>
+
+    </form>
+
+    {% if result %}
+
+        <div class="result">
+
+            <p>You selected: {{ player }}</p>
+
+            <p>Computer selected: {{ computer }}</p>
+
+            <h2>{{ result }}</h2>
+
+        </div>
+
+    {% endif %}
+
+    <form method="POST">
+        <button name="reset" value="1">Reset Game</button>
+    </form>
+
+</div>
+
+</body>
+</html>
